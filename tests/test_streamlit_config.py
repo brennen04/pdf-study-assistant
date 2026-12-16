@@ -10,14 +10,14 @@ class InternetContextConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             self.assertFalse(is_internet_context_enabled())
 
-    def test_accepts_common_enabled_values(self):
+    def test_enabled_values_do_not_restore_paused_search(self):
         for value in ("1", "true", "TRUE", " yes ", "on"):
             with self.subTest(value=value), patch.dict(
                 os.environ,
                 {"ENABLE_INTERNET_CONTEXT": value},
                 clear=True,
             ):
-                self.assertTrue(is_internet_context_enabled())
+                self.assertFalse(is_internet_context_enabled())
 
     def test_other_values_remain_disabled(self):
         for value in ("0", "false", "no", "off", "unexpected"):

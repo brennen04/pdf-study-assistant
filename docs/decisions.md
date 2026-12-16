@@ -92,8 +92,8 @@ Mitigation:
   enough to route a question away from semantic retrieval
 - when internet context is enabled, ask for a separate expansion with broader
   background, examples, related concepts, caveats, or current context
-- gate the internet-context controls behind `ENABLE_INTERNET_CONTEXT`, defaulting
-  to disabled so deployments can opt into Google Search grounding explicitly
+- internet-context controls are temporarily disabled regardless of the former
+  `ENABLE_INTERNET_CONTEXT` setting while search integration is reconsidered
 - improve broad context later with section-aware context or future multi-pass
   summarization for long documents
 

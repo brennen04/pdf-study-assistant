@@ -20,7 +20,8 @@ def render_study_page() -> None:
     render_page_header(
         "\U0001F4DA PDF Study Assistant",
         "Upload a PDF, ask a study question, and get an answer grounded in the "
-        "document.",
+        "document.  \n"
+        "Answers are based strictly on the uploaded PDF.",
     )
 
     render_upload_control()
@@ -94,11 +95,11 @@ def render_study_page() -> None:
         st.subheader("PDF answer")
         st.write(answer_result.pdf_answer)
 
-        if answer_result.disagreement_note:
+        if internet_context_enabled and answer_result.disagreement_note:
             st.subheader("Disagreement note")
             st.write(answer_result.disagreement_note)
 
-        if answer_result.internet_supplement:
+        if internet_context_enabled and answer_result.internet_supplement:
             st.subheader("Internet supplement")
             st.write(answer_result.internet_supplement)
 
@@ -110,7 +111,7 @@ def render_study_page() -> None:
                 ):
                     st.markdown(format_web_citation(citation, citation_number))
 
-        if answer_result.internet_error:
+        if internet_context_enabled and answer_result.internet_error:
             st.warning(answer_result.internet_error.message)
 
     with st.expander("PDF sources used"):

@@ -6,7 +6,7 @@ colorTo: green
 sdk: docker
 app_port: 8501
 pinned: false
-short_description: PDF-grounded RAG study assistant with optional internet context
+short_description: PDF-grounded RAG study assistant
 ---
 
 # PDF Study Assistant
@@ -45,8 +45,9 @@ Core user flow:
 4. Embed the chunks locally.
 5. Retrieve relevant PDF chunks for a question.
 6. Generate a PDF-grounded answer with Gemini after an explicit user submission.
-7. If requested, add a clearly separated internet expansion.
-8. Show useful PDF citations and readable web citation links with source boundaries.
+7. Show useful PDF citations with source boundaries.
+
+Internet context is temporarily unavailable while the search integration is paused.
 
 The app has two Streamlit pages:
 
@@ -119,14 +120,12 @@ Runtime configuration:
 ```env
 LLM_API_KEY=your-llm-api-key-here
 EMBEDDING_MODEL_LOCAL_ONLY=false
-ENABLE_INTERNET_CONTEXT=false
 ```
 
 `LLM_API_KEY` is required for answer generation. `EMBEDDING_MODEL_LOCAL_ONLY`
 defaults to `false`; set it to `true` only when the embedding model is already
-cached and network access must be disabled. `ENABLE_INTERNET_CONTEXT` defaults
-to `false`; set it to `true` to show the optional internet-context controls and
-allow the separate Google Search-grounded supplement.
+cached and network access must be disabled. Internet context is temporarily
+disabled, even if `ENABLE_INTERNET_CONTEXT` was previously set to `true`.
 
 Do not commit real API keys. `.env` is local-only, and `.env.example` is the
 safe public template.
@@ -162,7 +161,7 @@ Implemented:
 - task-intent routing for lookup versus study transformation requests
 - PDF-grounded prompt construction and Gemini answer generation
 - structured answer results with parsed sections, citations, and separate PDF/web call metadata
-- optional Google Search grounding with a visibly separated web expansion
+- Google Search grounding and web expansion retained in code but temporarily disabled
 - structured Google grounding metadata for titled, absolute web citation links
 - `/study` and `/logic` pages for user flow and architecture inspection
 - Streamlit state/runtime/page separation and Streamlit Community Cloud deployment

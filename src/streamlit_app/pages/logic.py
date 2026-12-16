@@ -184,13 +184,14 @@ def render_logic_page() -> None:
             height=180,
         )
 
-        st.text_area(
-            "Parsed internet supplement",
-            answer_result.internet_supplement or "",
-            height=140,
-        )
+        if internet_context_enabled:
+            st.text_area(
+                "Parsed internet supplement",
+                answer_result.internet_supplement or "",
+                height=140,
+            )
 
-        if answer_result.web_citations:
+        if internet_context_enabled and answer_result.web_citations:
             st.write("Web citations:")
             for citation_number, citation in enumerate(
                 answer_result.web_citations,
@@ -198,11 +199,11 @@ def render_logic_page() -> None:
             ):
                 st.markdown(format_web_citation(citation, citation_number))
 
-        if answer_result.disagreement_note:
+        if internet_context_enabled and answer_result.disagreement_note:
             st.write("Disagreement note:")
             st.write(answer_result.disagreement_note)
 
-        if answer_result.internet_error:
+        if internet_context_enabled and answer_result.internet_error:
             st.warning(answer_result.internet_error.message)
             st.write(f"Internet error code: {answer_result.internet_error.code}")
             if answer_result.internet_error.details:
@@ -215,7 +216,7 @@ def render_logic_page() -> None:
     st.subheader("PDF Model Call")
     _render_model_call(answer_result.model_call, "PDF")
 
-    if answer_result.internet_model_call is not None:
+    if internet_context_enabled and answer_result.internet_model_call is not None:
         st.subheader("Internet Supplement Model Call")
         _render_model_call(answer_result.internet_model_call, "Internet")
 
@@ -223,7 +224,8 @@ def render_logic_page() -> None:
 def _render_model_call(model_call: ModelCall, label: str) -> None:
     st.write(f"Provider: {model_call.provider}")
     st.write(f"Model: {model_call.model_name}")
-    st.write(f"Google Search enabled: {model_call.use_google_search}")
+    if is_internet_context_enabled():
+        st.write(f"Google Search enabled: {model_call.use_google_search}")
 
     if model_call.latency_seconds is not None:
         st.write(f"Latency: {model_call.latency_seconds:.2f} seconds")
